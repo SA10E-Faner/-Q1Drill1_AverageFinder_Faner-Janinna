@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🌸 Cutie Quiz Average Finder 🎀</title>
+
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+    <style>
+        body {
+            font-family: "Comic Sans MS", "Comic Neue", cursive;
+            background: linear-gradient(135deg, #ffe6f9, #fff0f5, #ffe6fa);
+            padding: 40px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 35px;
+            box-shadow: 0 0 35px rgba(255, 182, 193, 0.9);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Floating sparkles */
+        body::before, body::after {
+            content: "✨🌸💖🎀💫";
+            font-size: 24px;
+            position: absolute;
+            animation: floaty 7s infinite ease-in-out;
+            opacity: 0.5;
+        }
+        body::before { top: 8%; left: 5%; }
+        body::after { bottom: 12%; right: 5%; }
+
+        @keyframes floaty {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(15deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        h2 {
+            color: #ff66b2;
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px #fff;
+        }
+
+        p {
+            margin: 10px 0 5px;
+            color: #444;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        input {
+            width: 85%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #ffb6d9;
+            border-radius: 22px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+            background: #fffafc;
+        }
+
+        input:focus {
+            border-color: #ff80c0;
+            box-shadow: 0 0 12px #ffb6c1;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff99cc, #ff66b2);
+            color: white;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #ff66b2, #ff3385);
+            transform: scale(1.05) rotate(-1deg);
+            box-shadow: 0 0 15px #ff99cc;
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 22px;
+            border-radius: 20px;
+            background: #ffe6f9;
+            box-shadow: inset 0 0 18px rgba(255, 192, 203, 0.5);
+            font-size: 18px;
+            animation: pop 0.6s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        #average {
+            font-weight: bold;
+            font-size: 22px;
+            color: #ff3399;
+            display: inline-block;
+            animation: sparkle 2s infinite linear;
+        }
+
+        @keyframes sparkle {
+            0% { color: #ff66b2; }
+            25% { color: #ff99cc; }
+            50% { color: #ff66ff; }
+            75% { color: #ff80bf; }
+            100% { color: #ff66b2; }
+        }
+
+        #result {
+            font-weight: bold;
+            font-size: 20px;
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* Passed = pink dreamy glow, Failed = soft blue glow */
+        .pass { color: #ff69b4; text-shadow: 0 0 8px #ffb6c1; }
+        .fail { color: #4da6ff; text-shadow: 0 0 8px #b3d9ff; }
+    </style>
+</head>
+<body>
+
+    <h2>🌸 Cutie or Cooked? Quiz Average Finder 🎀🐰</h2>
+
+    <p>Quiz 1:</p>
+    <input id="score1" type="text" placeholder="Enter your first quiz 💕">
+
+    <p>Quiz 2:</p>
+    <input id="score2" type="text" placeholder="Enter your second quiz 🍓">
+
+    <button py-click="compute_average">✨ Compute Average ✨</button>
+
+    <div class="result-box">
+        <p>Average: <span id="average">--</span></p>
+        <p>Status: <span id="result">--</span></p>
+    </div>
+
+    <script type="py">
+        def compute_average(event):
+            s1 = float(Element("score1").value or 0)
+            s2 = float(Element("score2").value or 0)
+            avg = (s1 + s2) / 2
+
+            avg_el = Element("average")
+            res_el = Element("result")
+
+            avg_el.write(f"{avg:.2f}")
+
+            if avg >= 75:
+                res_el.write("Cutie! 🎀✨ You Passed 💖")
+                res_el.element.className = "pass"
+            else:
+                res_el.write("Cooked... 💔 You Failed 🌧️")
+                res_el.element.className = "fail"
+    </script>
+    <script type="py" src="main.py"></script>
+<header>Made by Faner, Janinna (2025)</header>
+</body>
+</html>
